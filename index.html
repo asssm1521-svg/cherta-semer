@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090c10">
+  <title>cherta_semer — квартиры у воды в Новосибирске</title>
+  <meta name="description" content="Демонстрационный проект жилого комплекса в Новосибирске. Выберите этаж и узнайте цены на квартиры с отделкой Стандарт.">
+  <link rel="icon" type="image/svg+xml" href="./assets/star.svg">
+  <link rel="preload" href="./assets/riverside.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./tour.css">
+  <script defer src="./apartments.js"></script>
+  <script defer src="./main.js"></script>
+  <script defer src="./tour.js"></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7.5 3v4m9-4v4M3 10h18m-14 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19.6 10c0 5.1-7.6 12-7.6 12s-7.6-6.9-7.6-12a7.6 7.6 0 0 1 15.2 0Z"/><circle cx="12" cy="10" r="2.65"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8.6 3.8 11 8.6a1.5 1.5 0 0 1-.5 1.9l-1.6 1.2a13 13 0 0 0 3.7 3.7l1.5-1.8a1.5 1.5 0 0 1 1.9-.3l4.4 2.3a1.6 1.6 0 0 1 .8 1.8c-.6 2.3-2.7 3.9-5.3 3.4C10.7 19.8 4 13 3 7.8c-.4-2.1 1-4.1 3.4-4.9a1.8 1.8 0 0 1 2.2.9Z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  </svg>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="orbit"><div class="satellite"><img alt="" src="./assets/star.svg"></div></div>
+    <b>cherta_semer</b>
+  </div>
+  <main class="hero">
+    <header>
+      <a class="brand" href="./index.html" aria-label="cherta_semer"><img src="./assets/logo.svg" alt="cherta_semer" width="180" height="78"></a>
+      <nav class="wide-nav">
+        <button data-open="about" data-text="about">О доме</button>
+        <button data-open="floors" data-text="flats">Квартиры</button>
+        <button data-open="contact" data-text="contact">Контакты</button>
+      </nav>
+      <div class="right-nav">
+        <a class="top-phone" id="phone" href="tel:+79137228652"><svg class="ico"><use href="#i-phone"/></svg><span>+7 913 722-86-52</span></a>
+        <div class="langs"><button lang="ru" data-lang="ru" aria-pressed="true">RU</button><span>/</span><button lang="en" data-lang="en" aria-pressed="false">EN</button></div>
+        <button class="menu" data-open="menu" aria-label="Меню"><svg class="ico"><use href="#i-menu"/></svg></button>
+      </div>
+    </header>
+
+    <section class="view" aria-label="Интерактивный фасад">
+      <div class="scene">
+        <div class="sky"><img id="photo" src="./assets/riverside.webp" width="1536" height="1024" alt="" fetchpriority="high"></div>
+        <div class="shore"></div>
+        <div class="shade"></div>
+        <div id="front">
+          <svg id="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1536 958" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="glass">
+                <stop stop-color="#ffe8b5" stop-opacity=".85"/>
+                <stop offset=".5" stop-color="#ffd48c" stop-opacity=".45"/>
+                <stop offset=".91" stop-color="#ffe1a0" stop-opacity=".8"/>
+                <stop offset=".92" stop-color="#f8ae5b" stop-opacity=".5"/>
+                <stop offset="1" stop-color="#ca8143" stop-opacity=".35"/>
+              </linearGradient>
+            </defs>
+            <g id="hit"></g>
+          </svg>
+          <button class="pick-hint" data-open="floors">
+            <span class="beacon"><svg class="ico"><use href="#i-plus"/></svg></span>
+            <span data-text="floorPick">Выбрать этаж</span>
+          </button>
+          <div class="preview" id="preview" hidden>
+            <b id="prevTitle"></b><span id="prevPrice"></span><small id="prevStock"></small>
+          </div>
+        </div>
+      </div>
+      <span class="error" hidden id="noImage" data-text="noImage">Фасад недоступен. Выберите этаж по кнопке.</span>
+    </section>
+
+    <div class="intro">
+      <p class="eyebrow"><span class="rule"></span><span data-text="city">Новосибирск</span></p>
+      <h1><span data-text="title1">Город за окном.</span><span data-text="title2">Тишина внутри.</span></h1>
+      <p class="desc"><span data-text="line1">Камерный дом у воды с панорамными окнами.</span><br><span data-text="line2">Всего три квартиры на этаже.</span></p>
+      <div class="actions">
+        <button class="cta light" data-open="floors"><span data-text="choose">Выбрать квартиру</span><svg class="ico"><use href="#i-arrow"/></svg></button>
+        <button class="cta border" data-open="visit"><svg class="ico"><use href="#i-calendar"/></svg><span data-text="visit">Записаться на просмотр</span></button>
+      </div>
+    </div>
+
+    <footer>
+      <dl class="facts">
+        <div><dt data-text="floors">Этажей</dt><dd id="totalFloors">20</dd></div>
+        <div><dt data-text="apartments">Квартир</dt><dd id="total">60</dd></div>
+        <div><dt data-text="free">Свободно</dt><dd id="available">45</dd></div>
+        <div><dt data-text="areas">Площадь, м²</dt><dd id="areas">42–92</dd></div>
+      </dl>
+      <span class="demo" data-text="demo">Демо-проект · Цены условные</span>
+    </footer>
+    <div class="floor-control" role="group" aria-label="Управление этажами">
+      <button class="round" data-step="-1" aria-label="Этаж ниже"><svg class="ico down"><use href="#i-chevron"/></svg></button>
+      <button id="picked" data-open="current"><svg class="ico"><use href="#i-layers"/></svg><span data-text="floorPick">Выбрать этаж</span></button>
+      <button class="round" data-step="1" aria-label="Этаж выше"><svg class="ico"><use href="#i-chevron"/></svg></button>
+    </div>
+    <div id="announce" class="sr" role="status" aria-live="polite"></div>
+    <div class="error" id="dataError" hidden role="alert"></div>
+  </main>
+
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top">
+      <button class="back" id="back"><svg class="ico"><use href="#i-back"/></svg><span></span></button>
+      <span class="wordmark" id="label">cherta_semer</span>
+      <button id="close" class="round" aria-label="Закрыть"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="content"></div>
+    <p class="smallprint" data-text="demo">Демо-проект · Цены условные</p>
+  </dialog>
+  <dialog id="tour" aria-labelledby="tour-name">
+    <div class="t-stage">
+      <div class="t-camera" aria-hidden="true"></div>
+      <div class="t-doorway" aria-hidden="true" hidden>
+        <div class="t-doorframe"></div>
+        <div class="t-opening"><div class="t-leaf"></div></div>
+      </div>
+      <div class="t-shadows"></div>
+    </div>
+    <div class="t-head">
+      <img class="t-logo" src="./assets/logo.svg" alt="cherta_semer">
+      <p class="t-address"></p>
+      <div class="t-controls">
+        <button type="button" class="t-audio" aria-pressed="false">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="t-mute" d="m16 10 5 5m0-5-5 5"/><path class="t-waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+          <span></span>
+        </button>
+        <button type="button" class="t-exit round"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+    <p class="t-media-options" role="status" hidden></p>
+    <audio id="t-fire" preload="none" loop></audio>
+    <div class="t-load" role="status" hidden></div>
+    <div id="t-card" aria-live="polite" aria-atomic="true"></div>
+    <div class="t-plan" hidden>
+      <button class="t-plan-image" type="button"><img draggable="false" alt=""></button>
+      <div class="t-plan-data"></div>
+    </div>
+    <div class="t-foot">
+      <button class="t-return"><svg class="ico"><use href="#i-back"/></svg><span></span></button>
+      <div role="group" class="t-dots"></div>
+      <div class="t-arrows">
+        <button class="t-prev round"><svg class="ico"><use href="#i-back"/></svg></button>
+        <button class="t-next"><span></span><i class="round"><svg class="ico"><use href="#i-arrow"/></svg></i></button>
+      </div>
+    </div>
+  </dialog>
+  <noscript><style>.loader{display:none!important}</style><p class="error">Включите JavaScript в браузере для выбора этажа.</p></noscript>
+</body>
+</html>
